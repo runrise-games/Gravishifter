@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3 uid="uid://744os3pkcbfe"]
+
+[ext_resource type="Script" uid="uid://vlqhtg80b7km" path="res://src/Interactables/bonus.gd" id="1_djyfn"]
+[ext_resource type="Texture2D" uid="uid://cy4nqvw3ttxwb" path="res://assets/Collidables/Bonus/frame0000.png" id="2_vmav2"]
+[ext_resource type="Texture2D" uid="uid://c1pqqcf6s07wf" path="res://assets/Collidables/Bonus/frame0001.png" id="3_np7gu"]
+[ext_resource type="Texture2D" uid="uid://delai0gvuugnp" path="res://assets/Collidables/Bonus/frame0002.png" id="4_jhct1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lxokh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vmav2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_np7gu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jhct1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fmlfh"]
+radius = 103.0
+height = 276.0
+
+[node name="Bonus" type="Area2D"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_djyfn")
+only_on_border = null
+scroll_speed = null
+parallax = null
+gravity_push_enabled = null
+push_distance = null
+push_duration = null
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -4)
+sprite_frames = SubResource("SpriteFrames_lxokh")
+frame_progress = 0.681443
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_fmlfh")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

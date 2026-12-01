@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://cywxhov4sfyv2"]
+
+[ext_resource type="Texture2D" uid="uid://deh72jyaee4gg" path="res://assets/Collidables/Spike.png" id="1_3adta"]
+[ext_resource type="Script" uid="uid://cvlocad18mul3" path="res://src/Interactables/Spike.gd" id="1_8330d"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8330d"]
+radius = 112.0
+height = 412.0
+
+[node name="Spike" type="Area2D"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_8330d")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_3adta")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_8330d")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

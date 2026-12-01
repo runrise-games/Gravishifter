@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://bg4hdtxjjmxeu"]
+
+[ext_resource type="Script" uid="uid://cvlocad18mul3" path="res://src/Interactables/Spike.gd" id="1_3mpdg"]
+[ext_resource type="Texture2D" uid="uid://cp17hx1d2pm20" path="res://assets/Collidables/SpikeSmallTopBottom.png" id="2_rtaay"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5skl8"]
+radius = 47.0
+height = 234.203
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yt3n1"]
+size = Vector2(145, 52)
+
+[node name="SpikeSmallTopBottom" type="Area2D"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_3mpdg")
+only_on_border = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-5, 121.5)
+texture = ExtResource("2_rtaay")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-49, 106.5)
+rotation = 0.445059
+shape = SubResource("CapsuleShape2D_5skl8")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(13.5, 26.5)
+shape = SubResource("RectangleShape2D_yt3n1")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

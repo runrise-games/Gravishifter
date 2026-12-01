@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://b3cetealye5wv"]
+
+[ext_resource type="Texture2D" uid="uid://r15nm1ttxcb4" path="res://assets/Textures/bg_color_part_0.png" id="1_p8gu8"]
+[ext_resource type="Texture2D" uid="uid://dml5qtmm04i70" path="res://assets/Textures/trees2_part_0.png" id="2_1517u"]
+[ext_resource type="Texture2D" uid="uid://djt538xw0geqt" path="res://assets/Textures/borders_part_0.png" id="3_5yehk"]
+
+[node name="Part1" type="Node3D"]
+visible = false
+
+[node name="BGcolor" type="Sprite3D" parent="."]
+texture = ExtResource("1_p8gu8")
+
+[node name="Trees" type="Sprite3D" parent="."]
+texture = ExtResource("2_1517u")
+
+[node name="Borders" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.451307)
+texture = ExtResource("3_5yehk")
